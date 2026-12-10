@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Christmas Multiverse — A Magical Holiday Adventure</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D World Background Stage -->
+      <div id="world-stage" aria-hidden="true">
+        <canvas id="world-canvas"></canvas>
+        <div id="world-fallback" class="world-fallback hidden">
+          <div class="fallback-aurora"></div>
+          <div class="fallback-snow"></div>
+        </div>
+      </div>
+
+      <!-- Global Snowfall Overlay (CSS/Canvas particles) -->
+      <canvas id="snow-overlay" aria-hidden="true"></canvas>
+
+      <!-- Cinematic Transition Curtain -->
+      <div id="transition-curtain" class="transition-curtain" aria-hidden="true">
+        <div class="curtain-sparkle">❄️ ✨ 🎄 ✨ ❄️</div>
+      </div>
+
+      <!-- Top HUD Bar -->
+      <header id="hud-bar" class="hud-bar hidden">
+        <div class="hud-left">
+          <button id="btn-hud-menu" class="hud-pill btn-icon" title="Pause / Menu" aria-label="Pause Menu">
+            <span>☰</span>
+          </button>
+          <div class="hud-chapter-pill">
+            <span id="hud-chapter-label">Prologue</span>
+          </div>
+          <div class="hud-progress-wrap" title="Adventure Progress">
+            <div id="hud-progress-fill" class="hud-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="hud-stats" id="hud-stats">
+          <span class="stat-chip stat-kind" title="Kindness">💛 <strong id="stat-kindness">0</strong></span>
+          <span class="stat-chip stat-love" title="Love">💖 <strong id="stat-love">0</strong></span>
+          <span class="stat-chip stat-chaos" title="Chaos">🔥 <strong id="stat-chaos">0</strong></span>
+          <span class="stat-chip stat-mischief" title="Mischief">😈 <strong id="stat-mischief">0</strong></span>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-hud-bag" class="hud-pill" title="Inventory & Collectibles">
+            🎒 <span id="hud-bag-count">0</span>
+          </button>
+          <button id="btn-hud-achievements" class="hud-pill" title="Achievements & Scores">
+            🏆 <span id="hud-ach-count">0</span>
+          </button>
+          <button id="btn-toggle-music" class="hud-pill btn-icon" title="Toggle Music" aria-label="Toggle Music">
+            🎵
+          </button>
+          <button id="btn-toggle-sfx" class="hud-pill btn-icon" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Screen Mount -->
+      <main id="screen-root" class="screen-root"></main>
+
+      <!-- Persistent 3D Kitty Companion Widget -->
+      <aside id="kitty-companion" class="kitty-companion hidden" aria-live="polite">
+        <div id="kitty-speech-bubble" class="kitty-speech-bubble hidden">
+          <div class="speech-header">
+            <span class="speech-name">Kitty 🎀</span>
+            <button id="btn-kitty-tts" class="speech-tts-btn" title="Toggle Kitty Voice">🗣️</button>
+          </div>
+          <p id="kitty-speech-text" class="speech-text"></p>
+          <span class="speech-tail"></span>
+        </div>
+        <div id="kitty-viewport" class="kitty-viewport" role="button" tabindex="0" aria-label="Click Kitty to interact">
+          <canvas id="kitty-canvas"></canvas>
+          <div id="kitty-fallback" class="kitty-fallback hidden">
+            <div class="kitty-svg-wrap">🎀🐱🎄</div>
+          </div>
+          <span class="kitty-badge" id="kitty-mood-badge">✨</span>
+        </div>
+      </aside>
+
+      <!-- Achievement Toast Container -->
+      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+      <!-- Modal Overlay (Inventory, Achievements, Settings, Pause, Secret Messages) -->
+      <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+        <div id="modal-card" class="modal-card">
+          <button id="modal-close" class="modal-close" aria-label="Close">✕</button>
+          <div id="modal-body" class="modal-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
